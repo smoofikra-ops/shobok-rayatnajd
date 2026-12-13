@@ -5,7 +5,7 @@ const nextConfig = {
       {
         source: '/security-fencing-saudi-arabia',
         destination: '/services/security-fencing',
-        permanent: true,
+        statusCode: 301,
       },
     ];
   },
