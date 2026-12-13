@@ -5,7 +5,7 @@ import { servicesData } from "@/lib/data/services";
 import { siteConfig } from "@/config/site";
 import { Send, MessagesSquare, CheckCircle2, ShieldCheck, AlertCircle } from "lucide-react";
 import { useSearchParams } from "next/navigation";
-import { pushDataLayerEvent, trackWhatsAppClick } from "@/lib/gtm";
+import { trackWhatsAppClick } from "@/lib/gtm";
 
 // Standard core services for quick selection
 const CORE_SERVICES = [
@@ -40,8 +40,8 @@ export function RequestQuoteForm({ locale }: { locale: string }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [whatsappUrl, setWhatsappUrl] = useState("");
   
-  // Guard against any double firing of form_success event
   const submissionLockedRef = useRef(false);
+  const whatsappClickTracked = useRef(false);
 
   const validateForm = () => {
     const newErrors: { name?: string; phone?: string; service?: string } = {};
@@ -71,7 +71,7 @@ export function RequestQuoteForm({ locale }: { locale: string }) {
       return;
     }
 
-    // 1. Strict Validation Check (Must NOT fire form_success if invalid)
+    // Validate before preparing the link, without registering a conversion.
     const isValid = validateForm();
     if (!isValid) {
       return;
@@ -111,34 +111,20 @@ export function RequestQuoteForm({ locale }: { locale: string }) {
 
     const url = `https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent(message)}`;
 
-    // 2. Fire form_success event ONLY ONCE upon valid verified submission
-    pushDataLayerEvent({
-      event: "form_success",
-      form_id: "request_quote",
-      service_selected: serviceName,
-    });
-
-    // Also fire rfq_whatsapp_success for backward-compatible tag configurations
-    pushDataLayerEvent({
-      event: "rfq_whatsapp_success",
-      form_id: "request_quote",
-      service_selected: serviceName,
-    });
-
     setWhatsappUrl(url);
     setSubmitted(true);
     setIsSubmitting(false);
+  };
 
-    // Open WhatsApp seamlessly in a new tab
-    if (typeof window !== "undefined") {
-      setTimeout(() => {
-        window.open(url, "_blank");
-      }, 700);
-    }
+  const handleWhatsAppClick = () => {
+    if (!whatsappUrl || whatsappClickTracked.current) return;
+    whatsappClickTracked.current = true;
+    trackWhatsAppClick("quote_success_screen");
   };
 
   const handleResetForm = () => {
     submissionLockedRef.current = false;
+    whatsappClickTracked.current = false;
     setIsSubmitting(false);
     setSubmitted(false);
     setFormData({
@@ -159,19 +145,19 @@ export function RequestQuoteForm({ locale }: { locale: string }) {
         
         <div className="space-y-2">
           <h3 className="text-2xl font-extrabold text-gray-900">
-            {isEn ? "Quote Request Received Successfully!" : "تم استلام طلب عرض السعر بنجاح!"}
+            {isEn ? "Your WhatsApp message is ready" : "رسالة طلب عرض السعر جاهزة"}
           </h3>
           <p className="text-sm sm:text-base text-gray-600 max-w-lg mx-auto leading-relaxed">
             {isEn
-              ? "Your request has been organized. We are opening WhatsApp to instantly connect with our engineering team."
-              : "تم تسجيل تفاصيل طلبك بنجاح. سيتم فتح محادثة واتساب مع الفريق الهندسي المباشر لمراجعة الأسعار والمخططات."}
+              ? "Continue to WhatsApp to review and send your message. It has not been sent yet."
+              : "تابع إلى واتساب لمراجعة رسالتك وإرسالها. ما انرسلت الرسالة إلى الآن."}
           </p>
         </div>
 
         <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
           <a
-            href={whatsappUrl || `https://wa.me/${siteConfig.contact.whatsapp}`}
-            onClick={() => trackWhatsAppClick("quote_success_screen")}
+            href={whatsappUrl}
+            onClick={handleWhatsAppClick}
             target="_blank"
             rel="noopener noreferrer"
             className="w-full sm:w-auto bg-[#25D366] text-white px-8 py-3.5 rounded-xl font-extrabold text-sm flex items-center justify-center gap-2 hover:bg-[#128C7E] transition-all shadow-md active:scale-95"
@@ -185,7 +171,7 @@ export function RequestQuoteForm({ locale }: { locale: string }) {
             onClick={handleResetForm}
             className="w-full sm:w-auto bg-gray-100 hover:bg-gray-200 text-gray-800 px-6 py-3.5 rounded-xl font-bold text-sm transition-all"
           >
-            {isEn ? "Send Another Request" : "إرسال طلب آخر"}
+            {isEn ? "Start Over" : "البدء من جديد"}
           </button>
         </div>
       </div>
