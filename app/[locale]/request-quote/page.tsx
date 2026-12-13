@@ -14,7 +14,7 @@ export async function generateMetadata({ params: { locale } }: { params: { local
   const canonicalUrl = isEn ? `${baseUrl}/en/request-quote` : `${baseUrl}/request-quote`;
 
   const title = isEn
-    ? "Request a Quote | Rayat Najd Contracting"
+    ? "Request a Quote"
     : "طلب عرض سعر | مؤسسة رايات نجد للمقاولات";
   const description = isEn
     ? "Request an official project price quote and BOQ estimation for fencing, steel barriers, shades, and hangar construction in Saudi Arabia."

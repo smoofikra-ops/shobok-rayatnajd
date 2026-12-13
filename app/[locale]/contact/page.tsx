@@ -13,7 +13,7 @@ export async function generateMetadata({ params: { locale } }: { params: { local
   const canonicalUrl = isEn ? `${baseUrl}/en/contact` : `${baseUrl}/contact`;
 
   const title = isEn
-    ? "Contact Us | Rayat Najd Contracting"
+    ? "Contact Us"
     : "اتصل بنا | مؤسسة رايات نجد للمقاولات";
   const description = isEn
     ? "Connect with Rayat Najd Contracting in Riyadh and across Saudi Arabia for fencing, shades, and hangar inquiries."

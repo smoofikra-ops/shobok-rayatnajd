@@ -15,7 +15,7 @@ export async function generateMetadata({ params: { locale } }: { params: { local
   const canonicalUrl = isEn ? `${baseUrl}/en/services` : `${baseUrl}/services`;
 
   const title = isEn
-    ? "Fencing, Shades & Hangar Services | Rayat Najd Contracting"
+    ? "Fencing, Shades & Hangar Services"
     : "خدمات الشبوك والسياج والمظلات والهناجر | رايات نجد للمقاولات";
   const description = isEn
     ? "Comprehensive directory of security fencing, steel fences, farm fences, industrial barriers, car shades, and warehouse hangar structures in Saudi Arabia."

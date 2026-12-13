@@ -14,7 +14,7 @@ export async function generateMetadata({ params: { locale } }: { params: { local
   const canonicalUrl = isEn ? `${baseUrl}/en/about` : `${baseUrl}/about`;
 
   const title = isEn
-    ? "About Us | Rayat Najd Contracting Est."
+    ? "About Us"
     : "من نحن | مؤسسة رايات نجد للمقاولات";
   const description = isEn
     ? "About Rayat Najd Contracting Est., established in 2010 in Saudi Arabia, 3rd Grade Contractor Classification, specialized in executing security fencing, shades, and hangar structures."

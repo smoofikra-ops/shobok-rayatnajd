@@ -30,7 +30,7 @@ export async function generateMetadata({ params: { slug, locale } }: Props): Pro
   const canonicalUrl = isEn ? `${baseUrl}/en/services/${service.slug}` : `${baseUrl}/services/${service.slug}`;
 
   const title = isEn
-    ? `${service.titleEn} | Supply & Installation | Rayat Najd`
+    ? `${service.titleEn} | Supply & Installation`
     : `${service.titleAr} | توريد وتركيب | رايات نجد للمقاولات`;
   const description = isEn
     ? `${service.descEn} Tailored supply and execution for projects across Saudi Arabia.`

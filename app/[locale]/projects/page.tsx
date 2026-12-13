@@ -16,7 +16,7 @@ export async function generateMetadata({ params: { locale } }: { params: { local
   const canonicalUrl = isEn ? `${baseUrl}/en/projects` : `${baseUrl}/projects`;
 
   const title = isEn
-    ? "Projects & Operational Capabilities | Rayat Najd Contracting"
+    ? "Projects & Operational Capabilities"
     : "المشاريع ونطاق التنفيذ | مؤسسة رايات نجد للمقاولات";
   const description = isEn
     ? "Operational capabilities and track record of fencing, steel barriers, shades, and hangar construction projects across Saudi Arabia."
