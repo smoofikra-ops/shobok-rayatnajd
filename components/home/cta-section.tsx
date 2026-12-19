@@ -36,6 +36,7 @@ export function CtaSection({ locale }: { locale: string }) {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 max-w-md sm:max-w-none mx-auto">
               <Link 
                 href={getLocalizedPath(locale, "/request-quote")}
+                data-track="request-quote" data-track-location="bottom_cta"
                 onClick={() => trackRequestQuoteClick("bottom_cta")}
                 className="w-full sm:w-auto bg-gradient-to-r from-[#B56D2A] to-[#B9A174] text-white px-7 py-3.5 rounded-xl font-bold hover:shadow-xl hover:-translate-y-0.5 active:scale-95 transition-all duration-300 flex items-center justify-center gap-2 text-sm sm:text-base shadow-lg"
               >

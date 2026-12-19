@@ -239,6 +239,7 @@ export default function AboutPage({ params: { locale } }: { params: { locale: st
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <Link
                 href={getLocalizedPath(locale, "/request-quote")}
+                data-track="request-quote" data-track-location="about_cta"
                 className="w-full sm:w-auto bg-gradient-to-r from-[#B56D2A] to-[#B9A174] text-white px-7 py-3 rounded-xl font-bold text-sm"
               >
                 {dict.hero.quoteBtn}

@@ -170,6 +170,7 @@ export default function ServicesPage({ params: { locale } }: { params: { locale:
                     </Link>
                     <Link
                       href={getLocalizedPath(locale, `/request-quote?service=${encodeURIComponent(service.slug)}`)}
+                      data-track="request-quote" data-track-location="services_card"
                       prefetch={true}
                       className="bg-amber-50 hover:bg-amber-100 text-[#7C3E1D] border border-amber-200 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-center transition-colors flex items-center justify-center gap-1 active:scale-95"
                     >

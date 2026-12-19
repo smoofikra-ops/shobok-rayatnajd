@@ -169,6 +169,7 @@ export default function ServicePage({ params: { slug, locale } }: Props) {
               <div className="flex flex-col sm:flex-row gap-3 pt-2">
                 <Link
                   href={getLocalizedPath(locale, `/request-quote?service=${encodeURIComponent(slug)}`)}
+                  data-track="request-quote" data-track-location="service_detail_top"
                   className="bg-gradient-to-r from-[#4A281A] via-[#B56D2A] to-[#B9A174] text-white px-7 py-3.5 rounded-xl font-bold hover:shadow-xl hover:-translate-y-0.5 active:scale-95 transition-all text-sm sm:text-base flex items-center justify-center gap-2 shadow-md"
                 >
                   <FileText className="w-4 h-4" />
@@ -298,6 +299,7 @@ export default function ServicePage({ params: { slug, locale } }: Props) {
                 <div className="space-y-3">
                   <Link
                     href={getLocalizedPath(locale, `/request-quote?service=${encodeURIComponent(slug)}`)}
+                    data-track="request-quote" data-track-location="service_detail_sidebar"
                     className="w-full bg-gradient-to-r from-[#B56D2A] to-[#B9A174] text-white p-3.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 hover:shadow-lg transition-all"
                   >
                     <FileText className="w-4 h-4" />

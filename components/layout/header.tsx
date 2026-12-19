@@ -102,6 +102,7 @@ export function Header({ locale }: { locale: string }) {
             
             <Link 
               href={getLocalizedPath(locale, "/request-quote")}
+              data-track="request-quote" data-track-location="header_desktop"
               prefetch={true}
               onClick={() => trackRequestQuoteClick("header_desktop")}
               className="bg-gradient-to-r from-[#4A281A] via-[#B56D2A] to-[#B9A174] text-white px-5 py-2.5 rounded-md text-sm font-bold hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-2 group"
@@ -146,6 +147,7 @@ export function Header({ locale }: { locale: string }) {
             <div className="p-4 pt-6">
               <Link 
                 href={getLocalizedPath(locale, "/request-quote")}
+                data-track="request-quote" data-track-location="header_mobile_drawer"
                 prefetch={true}
                 onClick={() => {
                   trackRequestQuoteClick("header_mobile_drawer");

@@ -243,6 +243,7 @@ export default function ProjectsPage({ params: { locale } }: { params: { locale:
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
               <Link
                 href={getLocalizedPath(locale, "/request-quote")}
+                data-track="request-quote" data-track-location="projects_cta"
                 className="w-full sm:w-auto bg-gradient-to-r from-[#B56D2A] to-[#B9A174] text-white px-8 py-3.5 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-lg"
               >
                 <FileSpreadsheet className="w-4 h-4" />
