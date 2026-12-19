@@ -143,8 +143,8 @@ export const dictionaries = {
       detailsPlaceholder: "يرجى ذكر الارتفاع المطلوب، طبيعة الأرض، جدول الكميات إن وجد، أو أي مواصفات خاصة...",
       submitBtn: "إرسال الطلب",
       directWhatsappNote: "يمكنك أيضاً إرسال المخططات وجداول الكميات مباشرة عبر الواتساب للحصول على استجابة أسرع.",
-      successTitle: "تم استلام طلبك بنجاح!",
-      successDesc: "شكراً لتواصلك مع رايات نجد. سيقوم فريقنا بمراجعة نطاق العمل والتواصل معك في أقرب وقت.",
+      successTitle: "تم تجهيز طلب عرض السعر",
+      successDesc: "أرسل طلبك عبر واتساب ليتمكن فريقنا من مراجعة متطلبات مشروعك والتواصل معك.",
       whatsappForward: "متابعة الطلب عبر واتساب مباشرة",
     },
     footer: {
@@ -308,8 +308,8 @@ export const dictionaries = {
       detailsPlaceholder: "Please specify required height, ground conditions, BOQ if available, or any technical criteria...",
       submitBtn: "Submit Request",
       directWhatsappNote: "You can also forward blueprints and BOQs directly via WhatsApp for expedited review.",
-      successTitle: "Request Received Successfully!",
-      successDesc: "Thank you for reaching out to Rayat Najd. Our team will review your scope and get in touch shortly.",
+      successTitle: "Your Quote Request Is Ready",
+      successDesc: "Send your request via WhatsApp so our team can review your project requirements and contact you.",
       whatsappForward: "Continue Request on WhatsApp",
     },
     footer: {
