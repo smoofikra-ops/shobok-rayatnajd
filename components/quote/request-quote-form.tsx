@@ -159,12 +159,12 @@ export function RequestQuoteForm({ locale }: { locale: string }) {
         
         <div className="space-y-2">
           <h3 className="text-2xl font-extrabold text-gray-900">
-            {isEn ? "Quote Request Received Successfully!" : "تم استلام طلب عرض السعر بنجاح!"}
+            {isEn ? "Your Quote Request Is Ready" : "تم تجهيز طلب عرض السعر"}
           </h3>
           <p className="text-sm sm:text-base text-gray-600 max-w-lg mx-auto leading-relaxed">
             {isEn
-              ? "Your request has been organized. We are opening WhatsApp to instantly connect with our engineering team."
-              : "تم تسجيل تفاصيل طلبك بنجاح. سيتم فتح محادثة واتساب مع الفريق الهندسي المباشر لمراجعة الأسعار والمخططات."}
+              ? "Send your request via WhatsApp so our team can review your project requirements and contact you."
+              : "أرسل طلبك عبر واتساب ليتمكن فريقنا من مراجعة متطلبات مشروعك والتواصل معك."}
           </p>
         </div>
 
@@ -178,7 +178,7 @@ export function RequestQuoteForm({ locale }: { locale: string }) {
             dir="ltr"
           >
             <MessagesSquare className="w-5 h-5" />
-            <span>{isEn ? "Open WhatsApp Directly" : "متابعة الطلب عبر واتساب"}</span>
+            <span>{isEn ? "Send Request via WhatsApp" : "إرسال الطلب عبر واتساب"}</span>
           </a>
           <button
             type="button"
